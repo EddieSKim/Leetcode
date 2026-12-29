@@ -1,0 +1,24 @@
+type F = (...args: number[]) => void;
+
+function debounce(fn: F, t: number): F {
+    // reference to the timeout
+    let ref;
+
+    return function (...args) {
+        // if reference exists aka timer is still running, cancel the timeout
+        if (ref) {
+            clearTimeout(ref);
+        }
+
+        // start a timeout
+        // pass empty func with the callback func so that when timeout is done it calls it
+        ref = setTimeout(() => fn(...args), t);
+    };
+}
+
+/**
+ * const log = debounce(console.log, 100);
+ * log('Hello'); // cancelled
+ * log('Hello'); // cancelled
+ * log('Hello'); // Logged at t=100ms
+ */
